@@ -1,75 +1,69 @@
-# React + TypeScript + Vite
+# AI Receipt Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AI-powered receipt processing application built with React, TypeScript, n8n, OpenAI Vision, Google Drive, and Google Sheets.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🎥 Demo
 
-## React Compiler
+Loom: https://www.loom.com/share/a786cc3849a54f15a43afb50d907dc57
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Problem
 
-## Expanding the ESLint configuration
+Parents often need to separate child-related expenses from other household purchases. Manually reviewing receipts and recording expenses can be repetitive and time-consuming.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Solution
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Upload a receipt image and automatically:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. Store the original receipt in Google Drive
+2. Organize receipts by year and month
+3. Extract receipt items using OpenAI Vision
+4. Review and mark child-related purchases
+5. Save structured data to Google Sheets
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Features
 
-```
+- Receipt image upload
+- HEIC to JPG conversion
+- OpenAI Vision receipt extraction
+- Google Drive integration
+- Automatic year/month folder organization
+- Google Sheets integration
+- Child-related expense tracking
+- Mobile-friendly UI
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Architecture
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+React Frontend
+↓
+n8n Webhook
+↓
+Google Drive
+↓
+OpenAI Vision
+↓
+Google Sheets
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech Stack
 
-```
+Frontend
+- React
+- TypeScript
+- Vite
+
+Automation
+- n8n
+
+AI
+- OpenAI Vision
+
+Storage
+- Google Drive
+- Google Sheets
+
+## Future Improvements
+
+- AI-powered child-related recommendations
+- Expense categorization
+- Monthly spending dashboard
+- Budget tracking
