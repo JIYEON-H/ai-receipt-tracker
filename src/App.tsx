@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ReceiptMonthSelector from './ReceiptMonthSelector'
 import './App.css'
 
 type ReceiptItem = {
@@ -12,13 +13,20 @@ type ReceiptItem = {
 
 type ReceiptResponse = {
   success: boolean
+  receipt_url: string
   items: ReceiptItem[]
 }
 
 type UploadStatus = 'idle' | 'converting' | 'uploading'
 
 function App() {
+  const currentDate = new Date()
+  const currentYear = currentDate.getFullYear()
+  const currentMonth = String(currentDate.getMonth() + 1).padStart(2, '0')
+
   const [file, setFile] = useState<File | null>(null)
+  const [selectedYear, setSelectedYear] = useState(String(currentYear))
+  const [selectedMonth, setSelectedMonth] = useState(currentMonth)
   const [loading, setLoading] = useState(false)
   const [uploadStatus, setUploadStatus] = useState<UploadStatus>('idle')
   const [saving, setSaving] = useState(false)
@@ -86,7 +94,7 @@ function App() {
     setError('')
 
     try {
-      const response = await fetch('http://192.168.1.91:5678/webhook-test/save-receipt-items', {
+      const response = await fetch('http://192.168.1.91:5678/webhook/save-receipt-items', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -94,6 +102,7 @@ function App() {
         body: JSON.stringify(
           result.items.map((item) => ({
             ...item,
+            receipt_url: result.receipt_url,
             child_related: item.child_related === true,
           })),
         ),
@@ -134,9 +143,11 @@ function App() {
 
       const formData = new FormData()
       formData.append('data', uploadFile)
+      formData.append('year', selectedYear)
+      formData.append('month', selectedMonth)
 
       const response = await fetch(
-        'http://192.168.1.91:5678/webhook-test/receipt-parser',
+        'http://192.168.1.91:5678/webhook/receipt-parser',
         {
           method: 'POST',
           body: formData,
@@ -195,6 +206,14 @@ function App() {
             <h2>Upload receipt</h2>
             <p>Use a clear photo or screenshot of one receipt.</p>
           </div>
+
+          <ReceiptMonthSelector
+            selectedYear={selectedYear}
+            selectedMonth={selectedMonth}
+            onYearChange={setSelectedYear}
+            onMonthChange={setSelectedMonth}
+            disabled={loading || saving}
+          />
 
           <label className="file-drop">
             <input

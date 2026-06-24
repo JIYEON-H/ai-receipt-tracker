@@ -55,6 +55,37 @@
   color: #667485;
 }
 
+.date-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.date-selectors label {
+  display: grid;
+  gap: 7px;
+  color: #596778;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.date-selectors select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #c8d3e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #172337;
+  font: inherit;
+  font-weight: 700;
+}
+
+.date-selectors select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .file-drop {
   position: relative;
   display: flex;
@@ -355,6 +386,10 @@
 
   .file-drop {
     align-items: flex-start;
+  }
+
+  .date-selectors {
+    grid-template-columns: 1fr;
   }
 
   .file-summary,
